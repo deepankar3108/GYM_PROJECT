@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-4">{{ client.name }}</h2>
+
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+  <p><strong>Phone:</strong> {{ client.phone }}</p>
+  <p><strong>Age:</strong> {{ client.age }}</p>
+  <p><strong>Weight:</strong> {{ client.weight }}</p>
+  <p><strong>Goal:</strong> {{ client.goal }}</p>
+</div>
+
+<h3 class="text-xl font-semibold mb-3">Memberships</h3>
+
+<div class="bg-white rounded-lg shadow p-6">
+  {% for membership in memberships %}
+    <p class="mb-2">
+      {{ membership.start_date }} → {{ membership.end_date }}
+      {% if membership.is_active %}
+        <span class="text-green-600 font-medium">(Active)</span>
+      {% else %}
+        <span class="text-red-500 font-medium">(Expired)</span>
+      {% endif %}
+    </p>
+  {% empty %}
+    <p class="text-gray-500">No memberships found.</p>
+  {% endfor %}
+</div>
+<a href="/clients/{{ client.id }}/add-calories/"
+   class="inline-block mt-4 bg-green-600 text-white px-4 py-2 rounded">
+Add Calories
+</a>
+<h3 class="mt-4 font-bold">
+  Today's Total Calories: {{ daily_total }} kcal
+</h3>
+
+{% endblock %}

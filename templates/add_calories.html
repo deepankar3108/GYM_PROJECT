@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-xl font-bold mb-4">
+Add Calories for {{ client.name }}
+</h2>
+
+<form method="post" class="bg-white p-6 rounded shadow w-96">
+  {% csrf_token %}
+
+  <input type="text" name="food"
+         placeholder="Food name"
+         class="w-full border p-2 mb-3" required>
+
+  <input type="number" name="calories"
+         placeholder="Calories"
+         class="w-full border p-2 mb-3" required>
+
+  <button class="bg-blue-600 text-white px-4 py-2 rounded">
+    Add
+  </button>
+</form>
+
+{% endblock %}
